@@ -423,7 +423,7 @@ No skill activates implicitly. Activate them by typing one of:
 
 - `/drunk-mode` or `Activate drunk-mode` — turns on Drunk Mode
 - `/sober-mode` or `Activate sober-mode` — turns on Sober Mode
-- `/hangover-cycle` or `Activate hangover-cycle` — starts the full cycle
+- `/hangover-cycle`, `hangover-cycle`, `Hangover Cycle`, or `Activate hangover-cycle` — starts the full cycle
 
 If the user asks for brainstorming, refactoring, or review in general, Claude
 will use its default behavior; the mode skills stay dormant until named.
@@ -503,7 +503,7 @@ No skill activates implicitly. Activate them by typing one of:
 
 - `/drunk-mode` or `Activate drunk-mode` — turns on Drunk Mode
 - `/sober-mode` or `Activate sober-mode` — turns on Sober Mode
-- `/hangover-cycle` or `Activate hangover-cycle` — starts the full cycle
+- `/hangover-cycle`, `hangover-cycle`, `Hangover Cycle`, or `Activate hangover-cycle` — starts the full cycle
 
 If the user asks for brainstorming, refactoring, or review in general, Codex
 will use its default behavior; the mode skills stay dormant until named.
@@ -721,7 +721,7 @@ grep -E '\b(continue|early-exit|stop)\b' skills/hangover-cycle/SKILL.md | wc -l
 # Expected: ≥ 3
 
 # SC4 — child skills unchanged
-git diff --name-only HEAD skills/drunk-mode skills/sober-mode
+git diff --name-only origin/main -- skills/drunk-mode skills/sober-mode
 # Expected: empty output
 
 # SC5 — README contains hangover-cycle ≥3 times, feature-flag-sdk ≥1 time
