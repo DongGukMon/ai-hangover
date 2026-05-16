@@ -1,7 +1,7 @@
 # Install ai-hangover for Claude Code
 
-This guide takes about five minutes. You'll end up with `/drunk-mode` and
-`/sober-mode` available in Claude Code, opt-in only.
+This guide takes about five minutes. You'll end up with `/drunk-mode`,
+`/sober-mode`, and `/hangover-cycle` available in Claude Code, opt-in only.
 
 ## 1. Place the skills
 
@@ -14,6 +14,7 @@ the project root:
 mkdir -p .claude/skills
 cp -R /path/to/ai-hangover/skills/drunk-mode .claude/skills/
 cp -R /path/to/ai-hangover/skills/sober-mode .claude/skills/
+cp -R /path/to/ai-hangover/skills/hangover-cycle .claude/skills/
 ```
 
 **Global** — the skills work in every Claude Code session for this user:
@@ -22,17 +23,19 @@ cp -R /path/to/ai-hangover/skills/sober-mode .claude/skills/
 mkdir -p ~/.claude/skills
 cp -R /path/to/ai-hangover/skills/drunk-mode ~/.claude/skills/
 cp -R /path/to/ai-hangover/skills/sober-mode ~/.claude/skills/
+cp -R /path/to/ai-hangover/skills/hangover-cycle ~/.claude/skills/
 ```
 
-The two `SKILL.md` files are runtime-agnostic — they contain no Claude-only
+The three `SKILL.md` files are runtime-agnostic — they contain no Claude-only
 syntax. Claude Code reads them as plain skill bodies.
 
 ## 2. Opt-in is on the user
 
-Neither skill activates implicitly. Activate them by typing one of:
+No skill activates implicitly. Activate them by typing one of:
 
 - `/drunk-mode` or `Activate drunk-mode` — turns on Drunk Mode
 - `/sober-mode` or `Activate sober-mode` — turns on Sober Mode
+- `/hangover-cycle`, `hangover-cycle`, `Hangover Cycle`, or `Activate hangover-cycle` — starts the full cycle
 
 If the user asks for brainstorming, refactoring, or review in general, Claude
 will use its default behavior; the mode skills stay dormant until named.
@@ -63,5 +66,8 @@ prompts:
   Expected: a Morning Assessment, a Reconstructed Risk Map, and Ship
   Readiness — output to chat, no `SOBER_REVIEW.md` written (file output is
   on-request only).
+- **Hangover Cycle:** `/hangover-cycle Give me five weird names for a CLI that lists git branches by last-modified time.`
+  Expected: a drunk pass followed by a `🛑 Checkpoint` message offering
+  `continue`, `early-exit`, and `stop`.
 
-If both prompts produce the expected shapes, the install is good.
+If all three prompts produce the expected shapes, the install is good.

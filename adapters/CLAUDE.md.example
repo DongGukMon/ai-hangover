@@ -4,12 +4,12 @@
 > on session start) and edit the paths to match where you placed the
 > `ai-hangover` skills. For global installation, put the skills under
 > `~/.claude/skills/` and reference them from your global `~/.claude/CLAUDE.md`.
-> The two skills are **opt-in only** — they do not activate unless the user
+> The three skills are **opt-in only** — they do not activate unless the user
 > explicitly invokes them.
 
 ## Available skills
 
-This project has two opt-in creative-state skills installed from
+This project has three opt-in creative-state skills installed from
 [ai-hangover](https://github.com/<your-org>/ai-hangover):
 
 - **🍺 drunk-mode** — playful first-pass / prototyping state.
@@ -20,16 +20,24 @@ This project has two opt-in creative-state skills installed from
   Skill body: `skills/sober-mode/SKILL.md`
   Template:   `skills/sober-mode/templates/SOBER_REVIEW.md`
 
+- **🫗 hangover-cycle** — orchestrated drunk → checkpoint → sober (or early-exit) workflow.
+  Skill body: `skills/hangover-cycle/SKILL.md`
+  Template:   `skills/hangover-cycle/templates/HANGOVER_INSIGHTS.md`
+
 ## Activation rules
 
-- Both skills are **opt-in**. Do not activate either implicitly.
+- All three skills are **opt-in**. Do not activate any of them implicitly.
 - Activate `drunk-mode` when the user types `/drunk-mode`, `drunk-mode`,
   `Drunk Mode`, or `Activate drunk-mode` (or an unambiguous paraphrase).
 - Activate `sober-mode` when the user types `/sober-mode`, `sober-mode`,
   `Sober Mode`, or `Activate sober-mode`. A general request to review,
   clean up, debug, refactor, or verify drunk-mode output is **not** enough
   — the user must name the mode.
-- Neither skill overrides safety, testing, review, or verification rules
+- Activate `hangover-cycle` when the user types `/hangover-cycle`,
+  `hangover-cycle`, `Hangover Cycle`, or `Activate hangover-cycle`.
+  Describing a prototype-then-review workflow is **not** enough — the user
+  must name the cycle.
+- No skill overrides safety, testing, review, or verification rules
   from any other active workflow.
 
 ## See also

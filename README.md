@@ -14,8 +14,9 @@ SHAME_LOG.md  → document the shame
 | 🍺 Drunk Mode | Generate without shame | Messy draft or prototype |
 | 🫣 SHAME_LOG.md | Record questionable decisions | Decision trail for review |
 | 🧊 Sober Mode | Review with regret | Cleaned, safer output |
+| 🫗 Hangover Cycle | Run the full loop in one go | Sober output or HANGOVER_INSIGHTS.md |
 
-Both skills are **opt-in only**. They do not activate implicitly — the
+All three skills are **opt-in only**. They do not activate implicitly — the
 user has to name the mode.
 
 ```mermaid
@@ -26,6 +27,11 @@ flowchart LR
   C --> E[🧊 Sober Mode]
   D --> E
   E --> F[Cleaned Output]
+  A --> G[🫗 Hangover Cycle]
+  G --> B
+  G --> H[🛑 Checkpoint]
+  H --> E
+  H --> I[🫗 HANGOVER_INSIGHTS.md]
 ```
 
 Sober Mode does not only review the output. It reviews the decision trail.
@@ -135,6 +141,8 @@ skills/
     SKILL.md
   sober-mode/
     SKILL.md
+  hangover-cycle/
+    SKILL.md
 ```
 
 This project is designed to be compatible with Agent Skills-style
@@ -173,6 +181,19 @@ ask for them.
 ```text
 /sober-mode Review this drunk-mode output and identify production risks.
 ```
+
+### Hangover Cycle
+
+Run the full drunk → checkpoint → sober (or early-exit) flow in one session:
+
+```text
+/hangover-cycle Build a tiny TypeScript feature flag SDK with boolean flags and percentage rollout.
+```
+
+After the drunk pass the cycle pauses at a `🛑 Checkpoint` and asks you to pick:
+- `continue` — run sober polish
+- `early-exit` — skip polish, distill insights into `HANGOVER_INSIGHTS.md`
+- `stop` — end here, leave artifacts as-is
 
 ## Compatibility with Other Workflows
 
