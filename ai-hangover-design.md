@@ -4,10 +4,11 @@
 
 `ai-hangover` is a pair of opt-in AI skills for making questionable decisions and regretting them responsibly.
 
-It provides two explicit modes:
+It provides three explicit modes:
 
 - 🍺 **Drunk Mode**: creates bold, playful, messy, high-momentum output.
 - 🧊 **Sober Mode**: reviews, cleans up, verifies, and makes the result maintainable.
+- 🫗 **Hangover Cycle**: orchestrates a complete drunk → checkpoint → sober (or early-exit) workflow in a single guided session.
 
 The core idea is to separate two useful but conflicting behaviors:
 
@@ -170,6 +171,11 @@ ai-hangover/
       templates/
         SOBER_REVIEW.md
 
+    hangover-cycle/
+      SKILL.md
+      templates/
+        HANGOVER_INSIGHTS.md
+
   examples/
     coding/
       README.md
@@ -185,23 +191,6 @@ ai-hangover/
       README.md
       SHAME_LOG.example.md
 ```
-
-Optional later addition:
-
-```text
-skills/
-  hangover-cycle/
-    SKILL.md
-    templates/
-      HANGOVER_CYCLE.md
-```
-
-The first version should probably ship only with:
-
-- `drunk-mode`
-- `sober-mode`
-
-`hangover-cycle` can be added later if the workflow proves useful.
 
 ---
 
@@ -763,6 +752,8 @@ skills/drunk-mode/SKILL.md
 skills/drunk-mode/templates/SHAME_LOG.md
 skills/sober-mode/SKILL.md
 skills/sober-mode/templates/SOBER_REVIEW.md
+skills/hangover-cycle/SKILL.md
+skills/hangover-cycle/templates/HANGOVER_INSIGHTS.md
 examples/coding/README.md
 examples/coding/SHAME_LOG.example.md
 ```
@@ -782,7 +773,6 @@ The MVP should support:
 
 Possible future additions:
 
-- `hangover-cycle` skill
 - example integrations with Superpowers
 - more templates
 - prompt tests
@@ -795,7 +785,6 @@ Possible future additions:
 
 ## 14. Open Questions
 
-- Should `hangover-cycle` ship in v1, or should it wait until v2?
 - Should the project include Korean trigger phrases by default?
 - Should `SHAME_LOG.md` be mandatory for all Drunk Mode runs, or only meaningful work?
 - Should Sober Mode create a separate `SOBER_REVIEW.md`, or simply output its review in chat?
@@ -856,11 +845,12 @@ Possible future additions:
 
 Start small.
 
-Ship two skills:
+Ship three skills:
 
 ```text
 🍺 drunk-mode
 🧊 sober-mode
+🫗 hangover-cycle
 ```
 
 Use one artifact:

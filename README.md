@@ -14,7 +14,7 @@ SHAME_LOG.md  → document the shame
 | 🍺 Drunk Mode | Generate without shame | Messy draft or prototype |
 | 🫣 SHAME_LOG.md | Record questionable decisions | Decision trail for review |
 | 🧊 Sober Mode | Review with regret | Cleaned, safer output |
-| 🫗 Hangover Cycle | Run the full loop in one go | Sober output or HANGOVER_INSIGHTS.md |
+| 🫗 hangover-cycle | Run the full loop in one go | Sober output or HANGOVER_INSIGHTS.md |
 
 All three skills are **opt-in only**. They do not activate implicitly — the
 user has to name the mode.
