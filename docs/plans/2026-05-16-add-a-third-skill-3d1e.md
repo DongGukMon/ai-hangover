@@ -473,16 +473,25 @@ This guide takes about five minutes. You'll end up with `/drunk-mode`,
 
 ## 1. Place the skills
 
-Codex reads skills from the directory configured in your project (typically
-`skills/` at the project root, or a path you point at from your Codex config).
+Pick one of two scopes:
 
-From your project root:
+**Project-local** — the skills only work inside this repo / project. Run from
+the project root:
 
 ```bash
 mkdir -p skills
 cp -R /path/to/ai-hangover/skills/drunk-mode skills/
 cp -R /path/to/ai-hangover/skills/sober-mode skills/
 cp -R /path/to/ai-hangover/skills/hangover-cycle skills/
+```
+
+**Global** — the skills work in every Codex session for this user:
+
+```bash
+mkdir -p ~/.codex/skills
+cp -R /path/to/ai-hangover/skills/drunk-mode ~/.codex/skills/
+cp -R /path/to/ai-hangover/skills/sober-mode ~/.codex/skills/
+cp -R /path/to/ai-hangover/skills/hangover-cycle ~/.codex/skills/
 ```
 
 The three `SKILL.md` files are runtime-agnostic — they contain no
