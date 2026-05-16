@@ -1,1 +1,22 @@
 .harness/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Node (in case adapters/install snippets get tested locally)
+node_modules/
+dist/
+build/
+
+# Python (in case verification scripts get cached)
+__pycache__/
+.pytest_cache/
+.venv/
+venv/
