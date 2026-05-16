@@ -773,3 +773,7 @@ The machine-readable checklist is at:
 `.harness/2026-05-16-add-a-third-skill-3d1e/checklist.json`
 
 Spec: `docs/specs/2026-05-16-add-a-third-skill-3d1e-design.md`
+
+## Deferred
+
+- plan-bug: checklist.json check `design-doc-updated-child-skills-unchanged` uses `git diff --name-only origin/main -- skills/drunk-mode skills/sober-mode` which emits `fatal: bad revision 'origin/main'` when no remote is configured; SC4 was verified manually using baseCommit from state.json instead, but the auto-verify command itself is unreliable without a remote.

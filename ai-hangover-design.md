@@ -2,7 +2,7 @@
 
 ## 1. Overview
 
-`ai-hangover` is a pair of opt-in AI skills for making questionable decisions and regretting them responsibly.
+`ai-hangover` is a set of three opt-in AI skills for making questionable decisions and regretting them responsibly.
 
 It provides three explicit modes:
 
