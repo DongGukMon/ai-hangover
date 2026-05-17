@@ -85,7 +85,7 @@ OK
 </details>
 
 ### design-doc-updated-child-skills-unchanged
-**Command:** `grep -q 'three explicit modes' ai-hangover-design.md && grep -q 'hangover-cycle' ai-hangover-design.md && test -z "$(git diff --name-only origin/main -- skills/drunk-mode skills/sober-mode)" && echo OK`
+**Command:** `grep -q 'three explicit modes' ai-hangover-design.md && grep -q 'hangover-cycle' ai-hangover-design.md && DIFF=$(git diff --name-only f501e5e298eb90613cccc9e4438536f52077befd -- skills/drunk-mode skills/sober-mode) && test -z "$DIFF" && echo OK`
 **Exit code:** 0
 
 <details>
@@ -101,7 +101,7 @@ OK
 <summary>stderr (truncated to 50 lines)</summary>
 
 ```
-fatal: bad revision 'origin/main'
+
 ```
 
 </details>
